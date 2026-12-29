@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#e8eef6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Home Connect Local</title>
+    <link rel="icon" href="/favicon.ico" type="image/svg+xml">
+    <style>
+        /* =========================================================
+           Material 3 Color Tokens — Light: Google Mist (matches Miele Local)
+           ========================================================= */
+        :root {
+            --m3-bg: #e8eef6;
+            --m3-bg-ambient:
+                radial-gradient(circle at 12% 0%, rgba(26, 101, 143, 0.11), transparent 46%),
+                radial-gradient(circle at 88% 95%, rgba(99, 102, 241, 0.06), transparent 45%),
+                #e8eef6;
+            --m3-header: rgba(248, 250, 253, 0.88);
+            --m3-surface: #f9fbfe;
+            --m3-surface-low: #f1f5fb;
+            --m3-surface-container: #e3ebf6;
+            --m3-surface-high: #d7e2f0;
+            --m3-on-surface: #171c24;
+            --m3-on-surface-variant: #586374;
+            --m3-muted: #748194;
+            --m3-outline: #748194;
+            --m3-outline-variant: #d4deec;
+            --m3-primary: #1a658f;
+            --m3-on-primary: #ffffff;
+            --m3-primary-container: #cfe6fc;
+            --m3-on-primary-container: #001e31;
+            --m3-secondary-container: #e0effa;
+            --m3-on-secondary-container: #0c3c60;
+
+            --m3-local: #0284c7;
+            --m3-local-bg: rgba(2, 132, 199, 0.13);
+            --m3-running: #d94e1f;
+            --m3-running-row: rgba(217, 78, 31, 0.065);
+            --m3-ready: #0284c7;
+            --m3-ready-row: rgba(2, 132, 199, 0.07);
+            --m3-done: #15803d;
+            --m3-done-row: rgba(21, 128, 61, 0.065);
+            --m3-danger: #dc2626;
+            --m3-danger-bg: rgba(239, 68, 68, 0.12);
+            --m3-success: #15803d;
+            --m3-success-bg: rgba(34, 197, 94, 0.13);
+            --m3-warning: #b45309;
+            --m3-warning-bg: rgba(245, 158, 11, 0.14);
+
+            --m3-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+            --m3-shadow-md: 0 6px 20px rgba(15, 23, 42, 0.09);
+            --m3-shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+
+            --chart-temp: #0284c7;
+            --chart-target: #d94e1f;
+            --chart-progress: #15803d;
+            --chart-progress-bg: rgba(21, 128, 61, 0.14);
+            --chart-grid: rgba(23, 28, 36, 0.08);
+            --chart-text: #586374;
+        }
+
+        /* =========================================================
+           Material 3 Color Tokens — Dark: Midnight Slate
+           ========================================================= */
+        [data-theme="dark"] {
+            --m3-bg: #11141a;
+            --m3-bg-ambient:
+                radial-gradient(circle at 15% 0%, rgba(125, 211, 252, 0.09), transparent 46%),
+                radial-gradient(circle at 88% 95%, rgba(167, 139, 250, 0.06), transparent 44%),
+                #11141a;
+            --m3-header: rgba(23, 27, 35, 0.88);
+            --m3-surface: #191d26;
+            --m3-surface-low: #202632;
+            --m3-surface-container: #28303e;
+            --m3-surface-high: #323b4c;
+            --m3-on-surface: #e8edf5;
+            --m3-on-surface-variant: #a2adbf;
+            --m3-muted: #7d889c;
+            --m3-outline: #7d889c;
+            --m3-outline-variant: #2c3442;
+            --m3-primary: #8ecbff;
+            --m3-on-primary: #003353;
+            --m3-primary-container: #004b75;
+            --m3-on-primary-container: #cfe6fc;
+            --m3-secondary-container: #123a55;
+            --m3-on-secondary-container: #cae6ff;
+
+            --m3-local: #7dd3fc;
+            --m3-local-bg: rgba(56, 189, 248, 0.16);
+            --m3-running: #fb923c;
+            --m3-running-row: rgba(251, 146, 60, 0.10);
+            --m3-ready: #38bdf8;
+            --m3-ready-row: rgba(56, 189, 248, 0.10);
+            --m3-done: #4ade80;
+            --m3-done-row: rgba(74, 222, 128, 0.08);
+            --m3-danger: #f87171;
+            --m3-danger-bg: rgba(248, 113, 113, 0.16);
+            --m3-success: #4ade80;
+            --m3-success-bg: rgba(74, 222, 128, 0.15);
+            --m3-warning: #fbbf24;
+            --m3-warning-bg: rgba(251, 191, 36, 0.15);
+
+            --m3-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+            --m3-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+            --m3-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.52);
+
+            --chart-temp: #38bdf8;
+            --chart-target: #fb923c;
+            --chart-progress: #4ade80;
+            --chart-progress-bg: rgba(74, 222, 128, 0.18);
+            --chart-grid: rgba(232, 237, 245, 0.10);
+            --chart-text: #a2adbf;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme]) {
+                --m3-bg: #11141a;
+                --m3-bg-ambient:
+                    radial-gradient(circle at 15% 0%, rgba(125, 211, 252, 0.09), transparent 46%),
+                    radial-gradient(circle at 88% 95%, rgba(167, 139, 250, 0.06), transparent 44%),
+                    #11141a;
+                --m3-header: rgba(23, 27, 35, 0.88);
+                --m3-surface: #191d26;
+                --m3-surface-low: #202632;
+                --m3-surface-container: #28303e;
+                --m3-surface-high: #323b4c;
+                --m3-on-surface: #e8edf5;
+                --m3-on-surface-variant: #a2adbf;
+                --m3-muted: #7d889c;
+                --m3-outline: #7d889c;
+                --m3-outline-variant: #2c3442;
+                --m3-primary: #8ecbff;
+                --m3-on-primary: #003353;
+                --m3-primary-container: #004b75;
+                --m3-on-primary-container: #cfe6fc;
+                --m3-secondary-container: #123a55;
+                --m3-on-secondary-container: #cae6ff;
+
+                --m3-local: #7dd3fc;
+                --m3-local-bg: rgba(56, 189, 248, 0.16);
+                --m3-running: #fb923c;
+                --m3-running-row: rgba(251, 146, 60, 0.10);
+                --m3-ready: #38bdf8;
+                --m3-ready-row: rgba(56, 189, 248, 0.10);
+                --m3-done: #4ade80;
+                --m3-done-row: rgba(74, 222, 128, 0.08);
+                --m3-danger: #f87171;
+                --m3-danger-bg: rgba(248, 113, 113, 0.16);
+                --m3-success: #4ade80;
+                --m3-success-bg: rgba(74, 222, 128, 0.15);
+                --m3-warning: #fbbf24;
+                --m3-warning-bg: rgba(251, 191, 36, 0.15);
+
+                --m3-shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+                --m3-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+                --m3-shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.52);
+
+                --chart-temp: #38bdf8;
+                --chart-target: #fb923c;
+                --chart-progress: #4ade80;
+                --chart-progress-bg: rgba(74, 222, 128, 0.18);
+                --chart-grid: rgba(232, 237, 245, 0.10);
+                --chart-text: #a2adbf;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { max-width: 100%; overflow-x: clip; -webkit-text-size-adjust: 100%; }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--m3-bg-ambient);
+            background-attachment: fixed;
+            color: var(--m3-on-surface);
+            min-height: 100vh;
+            line-height: 1.45;
+        }
+        button, input, select, textarea { font-family: inherit; }
+        button, .pill-row, .m3-chip { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+        /* Top App Bar */
+        .app-header {
+            position: sticky; top: 0; z-index: 30;
+            background: var(--m3-header);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--m3-outline-variant);
+        }
+        .app-header-inner {
+            max-width: 860px; margin: 0 auto; padding: 14px 20px;
+            display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+        }
+        .brand-wrap { min-width: 0; }
+        .brand-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .brand-title {
+            font-size: 20px; font-weight: 700; letter-spacing: -0.02em;
+            color: var(--m3-on-surface); cursor: pointer; border-bottom: 1px dashed transparent;
+        }
+        .brand-title:hover { border-bottom-color: var(--m3-primary); }
+        .version-pill {
+            font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 9999px;
+            background: var(--m3-surface-container); color: var(--m3-on-surface-variant);
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .sse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--m3-muted); display: inline-block; }
+        .sse-dot.connected { background: var(--m3-success); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.22); }
+        .sse-dot.error { background: var(--m3-danger); }
+        .brand-sub { font-size: 12px; color: var(--m3-on-surface-variant); margin-top: 2px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+        /* Buttons & Chips */
+        .m3-btn-filled {
+            background: var(--m3-primary); color: var(--m3-on-primary); border: none; border-radius: 9999px;
+            padding: 9px 18px; font-size: 13px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
+        .m3-btn-filled:hover { filter: brightness(1.07); }
+        .m3-btn-filled:disabled { opacity: 0.55; cursor: not-allowed; }
+        .m3-btn-tonal {
+            background: var(--m3-primary-container); color: var(--m3-on-primary-container); border: none; border-radius: 9999px;
+            padding: 8px 15px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
+        .m3-btn-outlined {
+            background: var(--m3-surface); color: var(--m3-on-surface); border: 1px solid var(--m3-outline-variant);
+            border-radius: 9999px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
+        .m3-btn-outlined:hover { background: var(--m3-surface-low); border-color: var(--m3-outline); }
+        .m3-btn-danger {
+            background: var(--m3-danger-bg); color: var(--m3-danger);
+            border: 1px solid color-mix(in srgb, var(--m3-danger) 28%, transparent);
+            border-radius: 9999px; padding: 8px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+        }
+        .m3-btn-sm { padding: 5px 11px; font-size: 12px; }
+        .m3-icon-btn {
+            width: 38px; height: 38px; border-radius: 9999px; border: 1px solid var(--m3-outline-variant);
+            background: var(--m3-surface); color: var(--m3-on-surface); font-size: 16px;
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+        }
+        .m3-icon-btn:hover { background: var(--m3-surface-container); }
+        .m3-chip {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 9999px;
+            font-size: 12px; font-weight: 600; border: 1px solid var(--m3-outline-variant);
+            background: var(--m3-surface); color: var(--m3-on-surface-variant); cursor: pointer; white-space: nowrap;
+        }
+        .m3-chip.active { background: var(--m3-primary-container); color: var(--m3-on-primary-container); border-color: transparent; }
+
+        .m3-input, .m3-select, .m3-textarea {
+            width: 100%; padding: 10px 13px; border-radius: 14px; border: 1px solid var(--m3-outline-variant);
+            background: var(--m3-surface); color: var(--m3-on-surface); font-size: 13.5px;
+        }
+        .m3-select-sm { width: auto; padding: 6px 12px; border-radius: 9999px; font-size: 12.5px; font-weight: 600; }
+
+        /* Main Stage */
+        .main-wrap { max-width: 860px; margin: 0 auto; padding: 18px 16px 40px; }
+        .toast-banner {
+            display: none; margin-bottom: 14px; padding: 11px 16px; border-radius: 16px;
+            font-size: 13px; font-weight: 600; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .toast-banner.show { display: flex; }
+        .toast-banner.success { background: var(--m3-primary-container); color: var(--m3-on-primary-container); }
+        .toast-banner.error { background: var(--m3-danger-bg); color: var(--m3-danger); }
+
+        .filter-strip { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+        .filter-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .guide-link-btn { background: none; border: none; color: var(--m3-primary); font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 4px 6px; }
+        .guide-link-btn:hover { text-decoration: underline; }
+
+        .pill-list { display: flex; flex-direction: column; gap: 10px; }
+        .pill-row {
+            background: var(--m3-surface); border: 1px solid var(--m3-outline-variant);
+            border-radius: 24px; box-shadow: var(--m3-shadow-sm); overflow: hidden;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .pill-row:hover { box-shadow: var(--m3-shadow-md); }
+        .pill-row.is-running { background: var(--m3-running-row), var(--m3-surface); }
+        .pill-row.is-ready { background: var(--m3-ready-row), var(--m3-surface); }
+        .pill-row.is-done { background: var(--m3-done-row), var(--m3-surface); }
+        .pill-row.is-error { background: var(--m3-danger-bg), var(--m3-surface); }
+        .pill-row.is-off { opacity: 0.86; }
+        .pill-row.is-expanded { opacity: 1; border-color: var(--m3-primary); box-shadow: var(--m3-shadow-md); }
+
+        .pill-row-header { padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer; }
+        .pill-row-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .status-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+        .dot-running { background: var(--m3-running); box-shadow: 0 0 0 4px rgba(217, 78, 31, 0.18); }
+        .dot-ready { background: var(--m3-ready); box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.15); }
+        .dot-done { background: var(--m3-done); }
+        .dot-alert { background: var(--m3-danger); box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.15); }
+        .dot-standby { background: var(--m3-warning); }
+        .dot-off { background: var(--m3-muted); }
+
+        .appliance-icon-badge {
+            width: 40px; height: 40px; border-radius: 14px;
+            background: var(--m3-surface-low); border: 1px solid var(--m3-outline-variant);
+            display: inline-flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+        }
+        .room-title-wrap { min-width: 0; }
+        .room-title-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .room-title { font-size: 15.5px; font-weight: 650; color: var(--m3-on-surface); }
+        .tech-mini-pill {
+            font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 9999px;
+            background: var(--m3-surface-container); color: var(--m3-on-surface-variant);
+        }
+        .room-hint { font-size: 12.5px; margin-top: 2px; color: var(--m3-on-surface-variant); }
+        .room-hint.running { color: var(--m3-running); font-weight: 600; }
+        .room-hint.ready { color: var(--m3-ready); font-weight: 600; }
+        .room-hint.done { color: var(--m3-done); font-weight: 600; }
+        .room-hint.alert { color: var(--m3-danger); font-weight: 600; }
+
+        .pill-row-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .row-right-metric { text-align: right; }
+        .room-temp-big { font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; }
+        .room-sub-right { font-size: 11.5px; color: var(--m3-on-surface-variant); }
+        .row-chevron { font-size: 13px; color: var(--m3-on-surface-variant); }
+
+        .pill-row-body { padding: 2px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+        .expanded-panel {
+            background: var(--m3-surface-low); border: 1px solid var(--m3-outline-variant);
+            border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 12px;
+        }
+        .zones-grid {
+            display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+        }
+        .zone-card {
+            background: var(--m3-surface); border: 1px solid var(--m3-outline-variant);
+            border-radius: 14px; padding: 10px 12px;
+        }
+        .zone-card.active { border-color: var(--m3-running); background: var(--m3-running-row), var(--m3-surface); }
+        .zone-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--m3-on-surface-variant); }
+        .zone-power { font-size: 18px; font-weight: 700; margin-top: 2px; }
+
+        .inline-metrics { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--m3-on-surface-variant); }
+        .source-tag { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 9999px; font-size: 11.5px; font-weight: 600; }
+        .source-tag.local { background: var(--m3-local-bg); color: var(--m3-local); }
+        .source-tag.ok { background: var(--m3-success-bg); color: var(--m3-success); }
+        .source-tag.warn { background: var(--m3-warning-bg); color: var(--m3-warning); }
+        .source-tag.err { background: var(--m3-danger-bg); color: var(--m3-danger); }
+
+        .progress-track { width: 100%; height: 7px; border-radius: 9999px; background: var(--m3-surface-container); overflow: hidden; }
+        .progress-fill { height: 100%; border-radius: 9999px; background: var(--m3-running); transition: width 0.35s ease; }
+
+        .controls-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+        .row-actions-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .empty-state {
+            background: var(--m3-surface); border: 1px dashed var(--m3-outline-variant);
+            border-radius: 24px; padding: 40px 24px; text-align: center; box-shadow: var(--m3-shadow-sm);
+        }
+        .empty-state h2 { margin-bottom: 8px; font-size: 19px; font-weight: 700; }
+        .empty-state p { color: var(--m3-on-surface-variant); font-size: 13.5px; margin: 0 auto 18px; max-width: 540px; }
+
+        /* Modals / Side Sheets */
+        .modal {
+            display: none; position: fixed; inset: 0; z-index: 100;
+            background: rgba(15, 23, 42, 0.45); backdrop-filter: blur(4px);
+            align-items: stretch; justify-content: flex-end;
+        }
+        .modal.open { display: flex; }
+        .modal-content {
+            width: 100%; max-width: 600px; background: var(--m3-surface); color: var(--m3-on-surface);
+            border-radius: 28px 0 0 28px; box-shadow: var(--m3-shadow-lg);
+            display: flex; flex-direction: column; max-height: 100vh; overflow: hidden;
+        }
+        .modal-header {
+            padding: 20px 24px 14px; border-bottom: 1px solid var(--m3-outline-variant);
+            display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+        }
+        .sheet-kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--m3-primary); }
+        .modal-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+        .modal-title { font-size: 20px; font-weight: 700; }
+        .modal-close {
+            width: 38px; height: 38px; border-radius: 9999px; border: 1px solid var(--m3-outline-variant);
+            background: var(--m3-surface); color: var(--m3-on-surface); font-size: 16px; cursor: pointer;
+        }
+        .sheet-body { padding: 18px 24px 24px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 14px; }
+        .sheet-section {
+            background: var(--m3-surface-low); border: 1px solid var(--m3-outline-variant);
+            border-radius: 20px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+        }
+        .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+        .tab-btn {
+            display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 9999px;
+            font-size: 12px; font-weight: 600; border: 1px solid var(--m3-outline-variant);
+            background: var(--m3-surface); color: var(--m3-on-surface-variant); cursor: pointer;
+        }
+        .tab-btn.active { background: var(--m3-primary-container); color: var(--m3-on-primary-container); border-color: transparent; }
+
+        .info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .info-box { background: var(--m3-surface); border: 1px solid var(--m3-outline-variant); border-radius: 14px; padding: 10px 12px; }
+        .info-label { font-size: 11px; font-weight: 600; color: var(--m3-on-surface-variant); text-transform: uppercase; }
+        .info-val { font-size: 15px; font-weight: 700; margin-top: 2px; overflow-wrap: break-word; }
+
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .form-group.full { grid-column: 1 / -1; }
+        .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--m3-on-surface-variant); margin-bottom: 5px; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; min-height: 40px; border: 1px solid var(--m3-outline-variant);
+            border-radius: 14px; background: var(--m3-surface); color: var(--m3-on-surface); padding: 8px 12px; font-size: 13.5px;
+        }
+        .hint-box { background: var(--m3-warning-bg); color: var(--m3-warning); border-radius: 16px; padding: 11px 14px; font-size: 12.5px; }
+        .feedback-box { border-radius: 16px; padding: 12px 14px; font-size: 13px; display: none; }
+        .feedback-box.info { display: block; background: var(--m3-secondary-container); color: var(--m3-on-secondary-container); }
+        .feedback-box.error { display: block; background: var(--m3-danger-bg); color: var(--m3-danger); }
+        .feedback-box.success { display: block; background: var(--m3-success-bg); color: var(--m3-success); }
+
+        .chart-box { position: relative; height: 250px; background: var(--m3-surface); border-radius: 16px; padding: 10px; border: 1px solid var(--m3-outline-variant); }
+        .chart-mini-box { position: relative; height: 185px; background: var(--m3-surface); border-radius: 16px; padding: 10px; border: 1px solid var(--m3-outline-variant); }
+
+        .m3-table-wrap { background: var(--m3-surface); border: 1px solid var(--m3-outline-variant); border-radius: 16px; overflow: auto; max-height: 280px; }
+        .m3-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+        .m3-table th { background: var(--m3-surface-low); text-align: left; padding: 8px 10px; font-size: 11px; text-transform: uppercase; color: var(--m3-on-surface-variant); border-bottom: 1px solid var(--m3-outline-variant); }
+        .m3-table td { padding: 8px 10px; border-bottom: 1px solid var(--m3-outline-variant); }
+
+        .app-footer {
+            max-width: 860px; margin: 12px auto 28px; padding: 0 20px;
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+            font-size: 12px; color: var(--m3-on-surface-variant);
+        }
+        .app-footer a { color: var(--m3-primary); text-decoration: none; font-weight: 600; margin-right: 12px; }
+
+        @media (max-width: 650px) {
+            .modal { align-items: flex-end; justify-content: center; }
+            .modal-content { max-width: 100%; max-height: 92dvh; border-radius: 28px 28px 0 0; }
+            .form-grid, .info-grid, .zones-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header-inner">
+            <div class="brand-wrap">
+                <div class="brand-title-row">
+                    <span class="brand-title" id="home-name" title="Click to rename">Home Connect Local Server</span>
+                    <span class="version-pill" id="version-number">v1.0.0</span>
+                    <span class="version-pill" title="Live Server-Sent Events">
+                        <span class="sse-dot" id="sse-dot"></span>
+                        <span id="sse-status">Connecting…</span>
+                    </span>
+                    <span class="version-pill" id="mqtt-badge" style="cursor:pointer;" onclick="openMqttModal()" title="Configure MQTT & Home Assistant Discovery">
+                        <span class="sse-dot" id="mqtt-dot"></span>
+                        <span id="mqtt-status">MQTT</span>
+                    </span>
+                </div>
+                <div class="brand-sub" id="header-sub">Loading appliances…</div>
+            </div>
+            <div class="header-actions">
+                <button class="m3-btn-outlined" id="btn-global-stats">📊 Statistics</button>
+                <button class="m3-btn-filled" id="btn-add-appliance">+ Add Appliance</button>
+                <button class="m3-icon-btn" id="btn-refresh-all" title="Refresh all">🔄</button>
+                <button class="m3-icon-btn" id="theme-toggle" title="Toggle theme">🌙</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-wrap">
+        <div id="global-banner" class="toast-banner">
+            <span id="global-banner-text"></span>
+            <button onclick="hideBanner()" style="background:none;border:none;color:inherit;font-weight:700;cursor:pointer;">✕</button>
+        </div>
+
+        <div class="filter-strip">
+            <div class="filter-chips">
+                <button class="m3-chip active" id="chip-all" onclick="setFilter('all')">All (0)</button>
+                <button class="m3-chip" id="chip-active" onclick="setFilter('active')">Running (0)</button>
+                <button class="m3-chip" id="chip-ready" onclick="setFilter('ready')">Ready / Done (0)</button>
+                <button class="m3-chip" id="chip-idle" onclick="setFilter('idle')">Standby / Off (0)</button>
+            </div>
+            <button class="guide-link-btn" onclick="openMqttModal()">📡 MQTT &amp; Home Assistant</button>
+        </div>
+
+        <div class="pill-list" id="devices-grid">
+            <div class="empty-state"><h2>Loading appliances…</h2></div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div>
+            <a href="/api">API Info</a>
+            <a href="/docs">Swagger / OpenAPI</a>
+            <a href="/devices">Devices JSON</a>
+            <a href="/metrics">Prometheus Metrics</a>
+            <a href="/settings/mqtt">MQTT Status</a>
+        </div>
+        <div>
+            Home Connect Local Server <span id="footer-version"></span> · 100% Local LAN + HA Auto-Discovery
+        </div>
+    </footer>
+
+    <!-- Add Appliance Sheet -->
+    <div class="modal" id="add-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="sheet-kicker">Appliance Setup</div>
+                    <div class="modal-title-row"><h2 class="modal-title">Add Home Connect Appliance</h2></div>
+                </div>
+                <button class="modal-close" onclick="closeAddModal()">✕</button>
+            </div>
+            <div class="sheet-body">
+                <div class="tabs" id="add-tabs">
+                    <button class="tab-btn active" data-addtab="cloud">☁ Browser Login</button>
+                    <button class="tab-btn" data-addtab="zip">📦 ZIP &amp; Backups</button>
+                    <button class="tab-btn" data-addtab="manual">🔍 LAN &amp; Manual</button>
+                    <button class="tab-btn" data-addtab="url">🔗 Login URL</button>
+                </div>
+
+                <!-- Tab 1: Clean 1-Stop Embedded Browser Login -->
+                <div class="add-tab-pane" id="addtab-cloud">
+                    <div class="sheet-section">
+                        <div style="font-size:13px; color:var(--m3-on-surface-variant); line-height:1.5;">
+                            Sign in once in the built-in browser window — the server automatically retrieves keys &amp; XML profiles, saves a backup ZIP, and matches LAN IPs via mDNS.
+                        </div>
+                        <div style="display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap;">
+                            <div class="form-group" style="min-width:170px; flex:1;">
+                                <label>Region</label>
+                                <select id="cloud-region">
+                                    <option value="EU" selected>Europe (EU)</option>
+                                    <option value="NA">North America (NA)</option>
+                                    <option value="CN">Greater China (CN)</option>
+                                </select>
+                            </div>
+                            <button class="m3-btn-filled" id="btn-embedded-login" type="button">Open Browser Login</button>
+                            <button class="m3-btn-tonal" id="btn-embedded-stop" type="button" style="display:none;">✕ Close</button>
+                        </div>
+
+                        <div id="embedded-browser-box" style="display:none; border:1px solid var(--m3-outline-variant); border-radius:16px; overflow:hidden; background:var(--m3-surface);">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 12px; background:var(--m3-surface-container-low); border-bottom:1px solid var(--m3-outline-variant); font-size:12px;">
+                                <span id="cdp-url-label" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--m3-on-surface-variant);">Starting browser…</span>
+                                <button type="button" class="m3-btn-tonal m3-btn-sm" id="btn-embedded-reload">↻ Reload</button>
+                            </div>
+                            <div style="display:flex; justify-content:center; background:#f4f6f8; padding:6px;">
+                                <img id="cdp-screen" tabindex="0" draggable="false" alt="Home Connect Login" style="width:100%; max-width:500px; aspect-ratio:500/680; display:block; cursor:pointer; outline:none; border-radius:10px; border:1px solid var(--m3-outline-variant); background:#fff; user-select:none; -webkit-user-drag:none; touch-action:none;">
+                            </div>
+                            <div style="display:flex; gap:8px; padding:8px 12px; border-top:1px solid var(--m3-outline-variant); align-items:center; flex-wrap:wrap;">
+                                <input id="cdp-paste-input" class="m3-input" type="password" placeholder="Optional: Paste password or 2FA text" style="flex:1; min-width:190px; min-height:34px; font-size:12px;">
+                                <button type="button" class="m3-btn-tonal m3-btn-sm" id="btn-cdp-send-text">Send Text</button>
+                            </div>
+                        </div>
+
+                        <div id="cloud-feedback" class="feedback-box"></div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Profile ZIP Upload & Saved Backups -->
+                <div class="add-tab-pane" id="addtab-zip" style="display:none;">
+                    <div class="sheet-section">
+                        <div style="font-size:12.5px; color:var(--m3-on-surface-variant); background:var(--m3-surface); border:1px solid var(--m3-outline-variant); border-radius:14px; padding:10px 12px; line-height:1.5;">
+                            Upload an existing <code>.zip</code> archive (openHAB / Profile Downloader) or <code>devices.json</code> (<code>hcpy</code>). LAN IPs are matched automatically via mDNS.
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Profile ZIP or JSON file</label>
+                                <input id="zip-file" type="file" accept=".zip,.json">
+                            </div>
+                            <div class="form-group full">
+                                <label>Optional IP map by haId (auto-matched via mDNS if blank)</label>
+                                <input id="zip-hosts" type="text" placeholder='{"SIEMENS-HB876GDS6S-...": "10.0.0.95"}'>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button class="m3-btn-filled" id="btn-upload-zip">Import Profile</button>
+                        </div>
+                        <div id="zip-feedback" class="feedback-box"></div>
+                    </div>
+
+                    <div class="sheet-section" style="margin-top:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <strong style="font-size:13px;">Saved Profile Backups (<code>/data/profiles</code>)</strong>
+                            <button type="button" class="m3-btn-tonal m3-btn-sm" id="btn-refresh-profiles">↻ Refresh</button>
+                        </div>
+                        <div id="saved-profiles-list" style="display:grid; gap:8px; font-size:12.5px; color:var(--m3-on-surface-variant);">
+                            No saved profile backups yet.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: LAN Scan & Manual Keys -->
+                <div class="add-tab-pane" id="addtab-manual" style="display:none;">
+                    <div class="sheet-section" style="margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <button class="m3-btn-tonal m3-btn-sm" id="btn-scan-lan" type="button">🔍 Scan LAN</button>
+                                <label style="display:inline-flex; align-items:center; gap:5px; font-size:12px; color:var(--m3-on-surface-variant); cursor:pointer;">
+                                    <input type="checkbox" id="discover-scan-subnets" checked>
+                                    Probe subnet:
+                                </label>
+                                <input id="discover-subnet" class="m3-input" type="text" placeholder="10.0.0.0/24" value="10.0.0.0/24" style="width:128px; min-height:30px; padding:4px 9px; font-size:12px;">
+                            </div>
+                            <span id="discover-status" style="font-size:12px; color:var(--m3-on-surface-variant);">Click a found appliance to prefill</span>
+                        </div>
+                        <div id="discover-results" style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;"></div>
+                    </div>
+
+                    <div class="sheet-section">
+                        <div style="font-size:12.5px; color:var(--m3-on-surface-variant); background:var(--m3-surface); border:1px solid var(--m3-outline-variant); border-radius:14px; padding:10px 12px; line-height:1.5;">
+                            Home Connect appliances never share encryption keys over LAN. Copy <code>"key"</code> (<code>psk64</code>) and optional <code>"iv"</code> (<code>iv64</code>) from <code>&lt;haId&gt;.json</code> inside your backup ZIP.
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label>Appliance IP Address</label>
+                                <input id="man-host" type="text" placeholder="10.0.0.51">
+                            </div>
+                            <div class="form-group">
+                                <label>haId</label>
+                                <input id="man-haid" type="text" placeholder="010203040506070809">
+                            </div>
+                            <div class="form-group">
+                                <label>Display Name</label>
+                                <input id="man-name" type="text" placeholder="Siemens Oven HB876GDS6S">
+                            </div>
+                            <div class="form-group">
+                                <label>Appliance Type</label>
+                                <select id="man-type">
+                                    <option value="Oven">Oven (HB876GDS6S)</option>
+                                    <option value="Hob">Induction Hob (EX877LYV1E/01)</option>
+                                    <option value="Dishwasher">Dishwasher</option>
+                                    <option value="Washer">Washer</option>
+                                    <option value="Dryer">Dryer</option>
+                                    <option value="CoffeeMaker">Coffee Maker</option>
+                                    <option value="Hood">Hood</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Connection Type</label>
+                                <select id="man-conn">
+                                    <option value="AES">AES (ws://:80)</option>
+                                    <option value="TLS">TLS-PSK (wss://:443)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Model / VIB</label>
+                                <input id="man-model" type="text" placeholder="HB876GDS6S">
+                            </div>
+                            <div class="form-group full">
+                                <label>psk64 (Base64 key)</label>
+                                <input id="man-psk" type="text" placeholder="...">
+                            </div>
+                            <div class="form-group full">
+                                <label>iv64 (AES only)</label>
+                                <input id="man-iv" type="text" placeholder="...">
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button class="m3-btn-filled" id="btn-manual-pair">Save &amp; Connect</button>
+                        </div>
+                        <div id="man-feedback" class="feedback-box"></div>
+                    </div>
+                </div>
+
+                <!-- Tab 4: External Browser Tab + Paste Redirect URL -->
+                <div class="add-tab-pane" id="addtab-url" style="display:none;">
+                    <div class="sheet-section">
+                        <div style="font-size:12.5px; color:var(--m3-on-surface-variant); background:var(--m3-surface); border:1px solid var(--m3-outline-variant); border-radius:14px; padding:10px 12px; line-height:1.5;">
+                            <strong>External Browser Tab + Redirect URL:</strong> Use this only if you prefer signing in from a separate browser tab. Open <strong>F12 → Network</strong> (enable <em>Preserve log</em>), filter for <code>hcauth</code>, and paste the final <code>hcauth://auth/prod?code=...</code> URL below.
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Backup Archive Format</label>
+                                <select id="cloud-target">
+                                    <option value="homeconnect_local_hass" selected>Auto-Import + Profile ZIP (HA / Local)</option>
+                                    <option value="homeconnectdirect">Auto-Import + openHAB Direct ZIP</option>
+                                    <option value="hcpy">Auto-Import + hcpy devices.json</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <button class="m3-btn-tonal" id="btn-cloud-login" type="button">1. Open Login in External Tab</button>
+                        </div>
+                        <div id="cloud-login-box" style="display:none; font-size:12px; background:var(--m3-surface); border:1px solid var(--m3-outline-variant); border-radius:12px; padding:8px 10px;">
+                            Login opened (<a id="cloud-auth-link" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--m3-primary); font-weight:700;">open link again</a>). Copy <code>hcauth://auth/prod?code=...</code> from Network / Response Header <code>Location:</code> and paste it below:
+                        </div>
+                        <div class="form-grid">
+                            <div class="form-group full">
+                                <label>Paste Redirect URL (<code>hcauth://auth/prod?code=...</code>)</label>
+                                <input id="cloud-redirect" type="text" placeholder="hcauth://auth/prod?code=...&state=...">
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:flex-end;">
+                            <button class="m3-btn-filled" id="btn-cloud-exchange" type="button">2. Fetch Profiles from URL</button>
+                        </div>
+                        <div id="url-feedback" class="feedback-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Device Details Sheet -->
+    <div class="modal" id="device-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="sheet-kicker">Appliance Details</div>
+                    <div class="modal-title-row">
+                        <span id="modal-icon" style="font-size:22px;">🔥</span>
+                        <h2 class="modal-title" id="modal-title">Appliance</h2>
+                        <span class="version-pill" id="modal-tech-badge"></span>
+                    </div>
+                </div>
+                <button class="modal-close" onclick="closeDeviceModal()">✕</button>
+            </div>
+            <div class="sheet-body">
+                <div class="tabs" id="detail-tabs">
+                    <button class="tab-btn active" data-tab="controls">Controls</button>
+                    <button class="tab-btn" data-tab="stats">📊 Statistics</button>
+                    <button class="tab-btn" data-tab="history">📈 History</button>
+                    <button class="tab-btn" data-tab="features">🧩 Features</button>
+                </div>
+
+                <div class="detail-tab-pane" id="tab-controls">
+                    <div id="modal-alert" class="feedback-box" style="margin-bottom:12px;"></div>
+                    <div class="sheet-section" style="margin-bottom:12px;">
+                        <div class="info-grid" id="modal-telemetry"></div>
+                    </div>
+                    <div class="sheet-section" id="modal-controls-box" style="margin-bottom:12px;"></div>
+                    <details class="sheet-section">
+                        <summary style="cursor:pointer; font-size:13px; font-weight:700;">Settings (Name / Static IP / Connection Type / Delete)</summary>
+                        <div class="form-grid" style="margin-top:10px;">
+                            <div class="form-group">
+                                <label>Display Name</label>
+                                <input id="edit-name" type="text">
+                            </div>
+                            <div class="form-group">
+                                <label>Static IP Address</label>
+                                <input id="edit-host" type="text" placeholder="10.0.0.51">
+                            </div>
+                            <div class="form-group">
+                                <label>Transport</label>
+                                <select id="edit-conn">
+                                    <option value="AES">AES (Port 80)</option>
+                                    <option value="TLS">TLS-PSK (Port 443)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>haId</label>
+                                <input id="edit-haid" type="text" disabled>
+                            </div>
+                        </div>
+                        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:8px; flex-wrap:wrap;">
+                            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                <button class="m3-btn-danger m3-btn-sm" id="btn-delete-device">Delete Appliance</button>
+                                <a class="m3-btn-outlined m3-btn-sm" id="btn-export-diag" href="#" style="text-decoration:none;">📋 Export Diagnostics</a>
+                            </div>
+                            <button class="m3-btn-filled m3-btn-sm" id="btn-save-device">Save Changes</button>
+                        </div>
+                    </details>
+                </div>
+
+                <div class="detail-tab-pane" id="tab-stats" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <span style="font-size:13px; color:var(--m3-on-surface-variant);">Local cycle statistics</span>
+                        <select id="stats-days" class="m3-select m3-select-sm">
+                            <option value="7">Last 7 days</option>
+                            <option value="30" selected>Last 30 days</option>
+                            <option value="365">Last year</option>
+                            <option value="0">All time</option>
+                        </select>
+                    </div>
+                    <div class="sheet-section" style="margin-bottom:12px;"><div class="info-grid" id="stats-kpis"></div></div>
+                    <div class="sheet-section" style="margin-bottom:12px;">
+                        <div style="font-size:12px; font-weight:700; color:var(--m3-on-surface-variant);">Programs</div>
+                        <div class="chart-mini-box"><canvas id="stats-program-chart"></canvas></div>
+                    </div>
+                    <div class="sheet-section">
+                        <div style="font-size:12px; font-weight:700; color:var(--m3-on-surface-variant);">Recent Runs</div>
+                        <div id="stats-runs-list" class="m3-table-wrap"></div>
+                    </div>
+                </div>
+
+                <div class="detail-tab-pane" id="tab-history" style="display:none;">
+                    <div class="sheet-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:13px; color:var(--m3-on-surface-variant);">Temperature &amp; progress history</span>
+                            <select id="history-hours" class="m3-select m3-select-sm">
+                                <option value="24">Last 24 hours</option>
+                                <option value="168">Last 7 days</option>
+                                <option value="720">Last 30 days</option>
+                            </select>
+                        </div>
+                        <div class="chart-box"><canvas id="history-chart"></canvas></div>
+                        <div id="history-msg" style="text-align:center; font-size:12.5px; color:var(--m3-on-surface-variant);"></div>
+                    </div>
+                </div>
+
+                <div class="detail-tab-pane" id="tab-features" style="display:none;">
+                    <div class="sheet-section">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span style="font-size:13px; color:var(--m3-on-surface-variant);">All parsed Home Connect UIDs</span>
+                            <input id="feature-search" class="m3-input" type="text" placeholder="Filter features…" style="max-width:220px; padding:6px 10px;">
+                        </div>
+                        <div id="features-table-wrap" class="m3-table-wrap" style="max-height:460px;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MQTT & Home Assistant Settings Sheet -->
+    <div class="modal" id="mqtt-modal">
+        <div class="modal-content" style="max-width:520px;">
+            <div class="modal-header">
+                <div>
+                    <div class="sheet-kicker">Home Assistant Integration</div>
+                    <div class="modal-title-row"><h2 class="modal-title">📡 MQTT &amp; Auto-Discovery</h2></div>
+                </div>
+                <button class="modal-close" onclick="closeMqttModal()">✕</button>
+            </div>
+            <div class="sheet-body">
+                <div class="sheet-section">
+                    <div class="info-grid" id="mqtt-info-grid"></div>
+                </div>
+                <div class="sheet-section">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>MQTT Broker Host</label>
+                            <input id="mqtt-host" type="text" placeholder="10.0.0.181">
+                        </div>
+                        <div class="form-group">
+                            <label>Port</label>
+                            <input id="mqtt-port" type="number" value="1883">
+                        </div>
+                        <div class="form-group">
+                            <label>Username (optional)</label>
+                            <input id="mqtt-user" type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>Password (optional)</label>
+                            <input id="mqtt-pass" type="password">
+                        </div>
+                        <div class="form-group">
+                            <label>Base Topic</label>
+                            <input id="mqtt-topic" type="text" value="homeconnect">
+                        </div>
+                        <div class="form-group">
+                            <label>HA Discovery Prefix</label>
+                            <input id="mqtt-hass-prefix" type="text" value="homeassistant">
+                        </div>
+                        <div class="form-group full">
+                            <label>Home Assistant Discovery Scope</label>
+                            <select id="mqtt-scope">
+                                <option value="curated">Curated (Clean primary entities + hob main zones + oven)</option>
+                                <option value="full">Full (Expose every profile feature)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px;">
+                        <button class="m3-btn-outlined" id="btn-mqtt-republish">Republish Discovery</button>
+                        <button class="m3-btn-filled" id="btn-mqtt-save">Save &amp; Reconnect</button>
+                    </div>
+                    <div id="mqtt-feedback" class="feedback-box"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Global Statistics Sheet -->
+    <div class="modal" id="global-stats-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <div class="sheet-kicker">Household Overview</div>
+                    <div class="modal-title-row"><h2 class="modal-title">📊 Home Connect Statistics</h2></div>
+                </div>
+                <button class="modal-close" onclick="closeGlobalStatsModal()">✕</button>
+            </div>
+            <div class="sheet-body">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-size:13px; color:var(--m3-on-surface-variant);">Combined cycle statistics across all appliances.</span>
+                    <select id="global-stats-days" class="m3-select m3-select-sm">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="365">Last year</option>
+                        <option value="0">All time</option>
+                    </select>
+                </div>
+                <div class="sheet-section"><div class="info-grid" id="global-stats-kpis"></div></div>
+                <div class="sheet-section">
+                    <div style="font-size:12px; font-weight:700; color:var(--m3-on-surface-variant);">Recent Cycles</div>
+                    <div id="global-stats-runs" class="m3-table-wrap"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let devices = [];
+        let currentDevice = null;
+        let currentFeatures = [];
+        let expandedDeviceId = null;
+        let activeFilter = "all";
+        let eventSource = null;
+        let chartJsLoaded = false;
+        let historyChart = null;
+        let statsProgramChart = null;
+        let activeCloudState = null;
+
+        const CATEGORY_ICONS = {
+            oven: "🔥", cooktop: "🍳", hood: "💨", dishwasher: "🍽️",
+            washer: "🧺", dryer: "🌬️", washer_dryer: "🧺", coffee: "☕",
+            fridge: "🧊", freezer: "❄️", fridge_freezer: "🧊", wine: "🍷",
+            vacuum: "🤖", warming_drawer: "♨️", appliance: "🔌"
+        };
+
+        const ZONE_LABELS = {
+            "100": "Front Left (100)", "120": "Left Flex (120)",
+            "200": "Rear Left (200)", "300": "Rear Right (300)",
+            "340": "Right Flex (340)", "400": "Front Right (400)"
+        };
+
+        function escapeHtml(v) {
+            const div = document.createElement("div");
+            div.textContent = v == null ? "" : String(v);
+            return div.innerHTML;
+        }
+
+        let bannerTimer = null;
+        function showBanner(msg, isError = false) {
+            const el = document.getElementById("global-banner");
+            document.getElementById("global-banner-text").textContent = msg;
+            el.className = "toast-banner show " + (isError ? "error" : "success");
+            if (bannerTimer) clearTimeout(bannerTimer);
+            bannerTimer = setTimeout(hideBanner, 5000);
+        }
+        function hideBanner() { document.getElementById("global-banner").classList.remove("show"); }
+
+        // Theme sync
+        function getEffectiveTheme() {
+            const cur = document.documentElement.getAttribute("data-theme");
+            if (cur) return cur;
+            return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        function updateThemeIcon() {
+            const eff = getEffectiveTheme();
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", eff === "dark" ? "#11141a" : "#e8eef6");
+            document.getElementById("theme-toggle").textContent = eff === "dark" ? "☀️" : "🌙";
+        }
+        function initTheme() {
+            const saved = localStorage.getItem("hc-theme");
+            if (saved) document.documentElement.setAttribute("data-theme", saved);
+            updateThemeIcon();
+        }
+        document.getElementById("theme-toggle").addEventListener("click", () => {
+            const next = getEffectiveTheme() === "dark" ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem("hc-theme", next);
+            updateThemeIcon();
+        });
+
+        document.getElementById("home-name").addEventListener("click", async () => {
+            const current = document.getElementById("home-name").textContent;
+            const next = prompt("Enter display name for your Home Connect Local server:", current);
+            if (!next || !next.trim() || next.trim() === current) return;
+            const resp = await fetch("/settings/home-name", {
+                method: "PUT", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name: next.trim() }),
+            });
+            if (resp.ok) document.getElementById("home-name").textContent = (await resp.json()).name;
+        });
+
+        function formatSec(sec) {
+            if (sec == null || sec < 0) return "—";
+            const mins = Math.round(sec / 60);
+            const h = Math.floor(mins / 60);
+            const m = mins % 60;
+            return h > 0 ? `${h}h ${m}m` : `${m}m`;
+        }
+
+        function formatEnum(val) {
+            if (!val) return "";
+            return String(val).replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+        }
+
+        function renderProgramOptions(programs, selectedVal) {
+            if (!programs || !programs.length) return "";
+            const groups = [];
+            const byGroup = {};
+            for (const p of programs) {
+                const g = p.group || "Programs";
+                if (!byGroup[g]) { byGroup[g] = []; groups.push(g); }
+                byGroup[g].push(p);
+            }
+            return groups.map(g => `
+                <optgroup label="${escapeHtml(g)}">
+                    ${byGroup[g].map(p => {
+                        const isSel = selectedVal && (selectedVal === p.raw_label || selectedVal === p.name || selectedVal === p.label);
+                        return `<option value="${escapeHtml(p.name)}" ${isSel ? "selected" : ""}>${escapeHtml(p.label)}</option>`;
+                    }).join("")}
+                </optgroup>
+            `).join("");
+        }
+
+        function getDeviceBucket(d) {
+            const op = (d.state || {}).OperationState;
+            if (op === "Run" || op === "Pause") return "active";
+            if (op === "Ready" || op === "DelayedStart" || op === "Finished") return "ready";
+            return "idle";
+        }
+
+        function getRowVisual(d) {
+            const op = (d.state || {}).OperationState;
+            if (!d.connected && d.last_error) return { rowCls: "is-error", dotCls: "dot-alert", hintCls: "alert" };
+            if (op === "Run") return { rowCls: "is-running", dotCls: "dot-running", hintCls: "running" };
+            if (op === "Ready" || op === "DelayedStart" || op === "Pause") return { rowCls: "is-ready", dotCls: "dot-ready", hintCls: "ready" };
+            if (op === "Finished") return { rowCls: "is-done", dotCls: "dot-done", hintCls: "done" };
+            if (!d.connected) return { rowCls: "is-off", dotCls: "dot-off", hintCls: "" };
+            return { rowCls: "", dotCls: "dot-standby", hintCls: "" };
+        }
+
+        function renderFilterChips() {
+            const total = devices.length;
+            const active = devices.filter(d => getDeviceBucket(d) === "active").length;
+            const ready = devices.filter(d => getDeviceBucket(d) === "ready").length;
+            const idle = devices.filter(d => getDeviceBucket(d) === "idle").length;
+            const map = {
+                "chip-all": `All (${total})`, "chip-active": `Running (${active})`,
+                "chip-ready": `Ready / Done (${ready})`, "chip-idle": `Standby / Off (${idle})`,
+            };
+            Object.entries(map).forEach(([id, txt]) => {
+                const el = document.getElementById(id);
+                el.textContent = txt;
+                el.classList.toggle("active", id === `chip-${activeFilter}`);
+            });
+        }
+        function setFilter(f) { activeFilter = f; renderFilterChips(); renderDevices(); }
+        function toggleExpand(id) { expandedDeviceId = expandedDeviceId === id ? null : id; renderDevices(); }
+
+        async function runAction(id, path, body = null) {
+            const opts = { method: "POST", headers: {} };
+            if (body !== null) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+            const resp = await fetch(`/devices/${id}${path}`, opts);
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) { showBanner(data.error || data.detail || "Command failed", true); return false; }
+            showBanner("Command sent");
+            await loadStatusAndDevices();
+            return true;
+        }
+
+        function renderHobZonesHtml(zones) {
+            if (!zones || !zones.length) return `<div style="font-size:12.5px; color:var(--m3-on-surface-variant);">No active cooking zone telemetry reported yet.</div>`;
+            return `<div class="zones-grid">${zones.map(z => {
+                const active = z.OperationState === "Run" || (z.PowerLevel && z.PowerLevel !== "Off");
+                const lbl = ZONE_LABELS[z.zone_id] || `Zone ${z.zone_id}`;
+                const power = z.PowerLevel || z.OperationState || z.State || "Off";
+                const extra = [
+                    z.FryingSensorLevel && z.FryingSensorLevel !== "Off" ? `Fry: ${z.FryingSensorLevel}` : null,
+                    z.CookingSensorLevel && z.CookingSensorLevel !== "Off" ? `Cook: ${z.CookingSensorLevel}` : null,
+                    z.CurrentTemperature != null ? `${z.CurrentTemperature}°C` : null,
+                    z.RemainingProgramTime > 0 ? `⏱ ${formatSec(z.RemainingProgramTime)}` : null,
+                ].filter(Boolean).join(" · ");
+                return `
+                    <div class="zone-card ${active ? "active" : ""}">
+                        <div class="zone-head"><span>${escapeHtml(lbl)}</span><span>${escapeHtml(z.State || "")}</span></div>
+                        <div class="zone-power">${escapeHtml(power)}</div>
+                        ${extra ? `<div style="font-size:11.5px; color:var(--m3-on-surface-variant); margin-top:2px;">${escapeHtml(extra)}</div>` : ""}
+                    </div>`;
+            }).join("")}</div>`;
+        }
+
+        function renderDevices() {
+            renderFilterChips();
+            const listEl = document.getElementById("devices-grid");
+            if (!devices.length) {
+                listEl.innerHTML = `
+                    <div class="empty-state">
+                        <h2>No Home Connect appliances configured yet</h2>
+                        <p>Upload your <strong>Home Connect Profile Downloader</strong> ZIP (openHAB format), sign in once via Home Connect Cloud, or enter your AES/TLS-PSK keys manually.</p>
+                        <button class="m3-btn-filled" onclick="openAddModal()">+ Add First Appliance</button>
+                    </div>`;
+                return;
+            }
+            const visible = activeFilter === "all" ? devices : devices.filter(d => getDeviceBucket(d) === activeFilter);
+            if (!visible.length) {
+                listEl.innerHTML = `<div class="pill-row"><div style="text-align:center; padding:30px; color:var(--m3-on-surface-variant);">No appliances match this filter.</div></div>`;
+                return;
+            }
+
+            listEl.innerHTML = visible.map(d => {
+                const st = d.state || {};
+                const icon = CATEGORY_ICONS[d.category] || "🔌";
+                const vis = getRowVisual(d);
+                const isExpanded = expandedDeviceId === d.device_id;
+                const isHob = (d.type || "").toLowerCase() === "hob" || (d.type || "").toLowerCase() === "cooktop";
+                const op = st.OperationState || (d.connected ? "Connected" : "Offline");
+                const activeZones = (st.Zones || []).filter(z => z.OperationState === "Run" || (z.PowerLevel && z.PowerLevel !== "Off")).length;
+
+                let hint = d.connected ? op : (d.last_error || "Offline / Standby");
+                if (d.connected) {
+                    if (isHob) hint = activeZones > 0 ? `${activeZones} zone(s) active` : `${op} · Read-only telemetry`;
+                    else if (st.ActiveProgram) hint = `${op} · ${st.ActiveProgramLabel || formatEnum(st.ActiveProgram)}`;
+                    else if (st.SelectedProgram) hint = `${op} · Selected: ${st.SelectedProgramLabel || formatEnum(st.SelectedProgram)}`;
+                }
+
+                let rightMain = d.connected ? op : "Offline";
+                let rightSub = d.host || d.connection_type;
+                if (d.connected) {
+                    if (isHob && activeZones > 0) { rightMain = `${activeZones} active`; }
+                    else if (st.CurrentTemperature != null) {
+                        rightMain = `${st.CurrentTemperature}°C`;
+                        rightSub = st.TargetTemperature != null ? `🎯 ${st.TargetTemperature}°C` : (st.RemainingSeconds > 0 ? formatSec(st.RemainingSeconds) : rightSub);
+                    } else if (st.RemainingSeconds > 0) {
+                        rightMain = formatSec(st.RemainingSeconds);
+                        rightSub = st.ProgressPercent != null ? `${st.ProgressPercent}%` : rightSub;
+                    }
+                }
+
+                const pct = st.ProgressPercent != null ? Math.max(0, Math.min(100, Number(st.ProgressPercent))) : 0;
+
+                return `
+                    <div class="pill-row ${vis.rowCls} ${isExpanded ? "is-expanded" : ""}">
+                        <div class="pill-row-header" onclick="toggleExpand(${d.device_id})">
+                            <div class="pill-row-left">
+                                <span class="status-dot ${vis.dotCls}"></span>
+                                <span class="appliance-icon-badge">${icon}</span>
+                                <div class="room-title-wrap">
+                                    <div class="room-title-line">
+                                        <span class="room-title">${escapeHtml(d.name)}</span>
+                                        <span class="tech-mini-pill">${escapeHtml(d.vib || d.model || d.type)}</span>
+                                        <span class="tech-mini-pill">${escapeHtml(d.connection_type)}</span>
+                                    </div>
+                                    <div class="room-hint ${vis.hintCls}">${escapeHtml(hint)}</div>
+                                </div>
+                            </div>
+                            <div class="pill-row-right">
+                                <div class="row-right-metric">
+                                    <div class="room-temp-big">${escapeHtml(rightMain)}</div>
+                                    <div class="room-sub-right">${escapeHtml(rightSub)}</div>
+                                </div>
+                                <span class="row-chevron">${isExpanded ? "⌃" : "⌄"}</span>
+                            </div>
+                        </div>
+                        ${isExpanded ? `
+                            <div class="pill-row-body" onclick="event.stopPropagation();">
+                                <div class="expanded-panel">
+                                    ${isHob ? `
+                                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                                            <span style="font-size:12.5px; font-weight:700; color:var(--m3-on-surface-variant);">Cooking Zones</span>
+                                            <span class="source-tag warn">🔒 Safety: No remote heating start</span>
+                                        </div>
+                                        ${renderHobZonesHtml(st.Zones)}
+                                        <div class="controls-row">
+                                            ${st.ChildLock !== undefined ? `<button class="m3-btn-outlined m3-btn-sm" onclick="runAction(${d.device_id}, '/set', {feature:'BSH.Common.Setting.ChildLock', value:${!st.ChildLock}})">${st.ChildLock ? "🔓 Unlock Child Lock" : "🔒 Child Lock"}</button>` : ""}
+                                            <button class="m3-btn-outlined m3-btn-sm" onclick="runAction(${d.device_id}, '/refresh')">🔄 Refresh</button>
+                                        </div>
+                                    ` : `
+                                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                                            <div>
+                                                <div style="font-size:12px; color:var(--m3-on-surface-variant);">Active / Selected Program</div>
+                                                <div style="font-size:17px; font-weight:650;">${escapeHtml(st.ActiveProgramLabel || st.SelectedProgramLabel || formatEnum(st.ActiveProgram || st.SelectedProgram) || op)}</div>
+                                            </div>
+                                            ${st.RemainingSeconds > 0 ? `<div style="font-size:14px; font-weight:700; color:var(--m3-running);">⏱ ${formatSec(st.RemainingSeconds)} left</div>` : ""}
+                                        </div>
+                                        ${pct > 0 ? `<div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>` : ""}
+                                        <div class="controls-row">
+                                            ${st.Programs && st.Programs.length ? `
+                                                <select class="m3-select m3-select-sm" onchange="if(this.value) runAction(${d.device_id}, '/select-program', {program:this.value})">
+                                                    <option value="">Select program…</option>
+                                                    ${renderProgramOptions(st.Programs, st.SelectedProgram)}
+                                                </select>
+                                            ` : ""}
+                                            <button class="m3-btn-filled m3-btn-sm" onclick="runAction(${d.device_id}, '/start')" ${st.RemoteControlStartAllowed === false ? 'title="Remote start not enabled on appliance panel"' : ""}>▶ Start</button>
+                                            ${op === "Run" ? `<button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${d.device_id}, '/pause')">⏸ Pause</button>` : ""}
+                                            ${op === "Run" || op === "Pause" ? `<button class="m3-btn-danger m3-btn-sm" onclick="runAction(${d.device_id}, '/stop')">⏹ Stop</button>` : ""}
+                                            ${st.LightSettingFeature ? `<button class="m3-btn-outlined m3-btn-sm" onclick="runAction(${d.device_id}, '/light', {on:${!st.InteriorLightOn}})">${st.InteriorLightOn ? "🌑 Light Off" : "💡 Light On"}</button>` : ""}
+                                            <button class="m3-btn-outlined m3-btn-sm" onclick="runAction(${d.device_id}, '/refresh')">🔄 Refresh</button>
+                                        </div>
+                                    `}
+                                </div>
+                                <div class="inline-metrics">
+                                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                                        <span class="source-tag ${d.connected ? "ok" : "err"}">${d.connected ? "🟢 Online" : "🔴 Offline"}</span>
+                                        ${st.DoorState ? `<span class="source-tag local">🚪 Door: ${escapeHtml(st.DoorState)}</span>` : ""}
+                                        ${st.RemoteControlStartAllowed !== undefined ? `<span class="source-tag ${st.RemoteControlStartAllowed ? "ok" : "warn"}">${st.RemoteControlStartAllowed ? "▶ Remote Start Allowed" : "🔒 Remote Start Off"}</span>` : ""}
+                                        ${st.WipeProtectionActive ? `<span class="source-tag warn">🧽 Wipe Protection</span>` : ""}
+                                        ${st.MeatprobeTemperature != null ? `<span>🍖 ${st.MeatprobeTemperature}°C</span>` : ""}
+                                    </div>
+                                    <span>${escapeHtml(d.host || "No IP set")} · ${escapeHtml(d.haid)}</span>
+                                </div>
+                                <div class="row-actions-bar">
+                                    <button class="m3-btn-tonal" onclick="openDeviceModal(${d.device_id}, 'controls')">🎛️ Controls &amp; Settings</button>
+                                    <button class="m3-btn-tonal" onclick="openDeviceModal(${d.device_id}, 'stats')">📊 Statistics</button>
+                                    <button class="m3-btn-tonal" onclick="openDeviceModal(${d.device_id}, 'history')">📈 History</button>
+                                    <button class="m3-btn-outlined" onclick="openDeviceModal(${d.device_id}, 'features')">🧩 Features (${d.feature_count})</button>
+                                </div>
+                            </div>
+                        ` : ""}
+                    </div>`;
+            }).join("");
+        }
+
+        async function loadStatusAndDevices() {
+            try {
+                const [stResp, devResp] = await Promise.all([fetch("/status"), fetch("/devices")]);
+                if (stResp.ok) {
+                    const st = await stResp.json();
+                    document.getElementById("version-number").textContent = "v" + st.version;
+                    document.getElementById("footer-version").textContent = "v" + st.version;
+                    document.getElementById("home-name").textContent = st.home_name;
+                    const mq = st.mqtt || {};
+                    const mqDot = document.getElementById("mqtt-dot");
+                    mqDot.className = "sse-dot " + (mq.connected ? "connected" : (mq.enabled ? "error" : ""));
+                    document.getElementById("mqtt-status").textContent = mq.connected ? `MQTT (${mq.discovery_devices || 0} HA)` : "MQTT Off";
+                    const parts = [`${st.device_count} appliance(s)`, `${st.connected_count} connected`];
+                    if (st.last_update) parts.push(`Updated ${new Date(st.last_update * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`);
+                    document.getElementById("header-sub").textContent = parts.join(" · ");
+                }
+                if (devResp.ok) {
+                    devices = (await devResp.json()).devices || [];
+                    if (expandedDeviceId === null && devices.length === 1) expandedDeviceId = devices[0].device_id;
+                    renderDevices();
+                    if (currentDevice) {
+                        const updated = devices.find(x => x.device_id === currentDevice.device_id);
+                        if (updated) { currentDevice = updated; renderDeviceModal(); }
+                    }
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        function connectSSE() {
+            if (eventSource) eventSource.close();
+            eventSource = new EventSource("/events");
+            const dot = document.getElementById("sse-dot");
+            const label = document.getElementById("sse-status");
+            eventSource.onopen = () => { dot.classList.add("connected"); label.textContent = "Live"; };
+            eventSource.onmessage = (evt) => {
+                try {
+                    const data = JSON.parse(evt.data);
+                    if (data.type === "device_update") loadStatusAndDevices();
+                } catch (_) {}
+            };
+            eventSource.onerror = () => { dot.classList.remove("connected"); label.textContent = "Reconnecting…"; };
+        }
+
+        // Add Modal & LAN Scan
+        function openAddModal(tab = null, prefill = null) {
+            if (tab) switchAddTab(tab);
+            if (prefill && prefill.ip) document.getElementById("man-host").value = prefill.ip;
+            document.getElementById("add-modal").classList.add("open");
+            loadSavedProfiles();
+        }
+        function closeAddModal() {
+            stopEmbeddedBrowser();
+            document.getElementById("add-modal").classList.remove("open");
+        }
+        function switchAddTab(name) {
+            document.querySelectorAll("#add-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.addtab === name));
+            document.querySelectorAll(".add-tab-pane").forEach(p => p.style.display = p.id === "addtab-" + name ? "block" : "none");
+        }
+        document.getElementById("btn-add-appliance").addEventListener("click", () => openAddModal());
+        document.querySelectorAll("#add-tabs .tab-btn").forEach(b => b.addEventListener("click", () => switchAddTab(b.dataset.addtab)));
+
+        let lastScanned = [];
+        function applyScannedAppliance(idx) {
+            const a = lastScanned[idx];
+            if (!a) return;
+            document.getElementById("man-host").value = a.ip || "";
+            if (a.haid) document.getElementById("man-haid").value = a.haid;
+            if (a.model) document.getElementById("man-model").value = a.model;
+            if (a.connection_hint) document.getElementById("man-conn").value = a.connection_hint;
+            if (a.type) {
+                const tSel = document.getElementById("man-type");
+                for (const opt of tSel.options) {
+                    if (opt.value.toLowerCase() === String(a.type).toLowerCase()) { tSel.value = opt.value; break; }
+                }
+            } else if (a.model && String(a.model).toUpperCase().startsWith("EX")) {
+                document.getElementById("man-type").value = "Hob";
+            } else if (a.model && String(a.model).toUpperCase().startsWith("HB")) {
+                document.getElementById("man-type").value = "Oven";
+            }
+            if (a.brand || a.model) {
+                document.getElementById("man-name").value = [a.brand || "Siemens", a.model || a.type].filter(Boolean).join(" ");
+            }
+            if (a.haid && a.ip) {
+                try {
+                    const cur = document.getElementById("zip-hosts").value.trim();
+                    const obj = cur ? JSON.parse(cur) : {};
+                    obj[a.haid] = a.ip;
+                    document.getElementById("zip-hosts").value = JSON.stringify(obj);
+                } catch (_) {}
+            }
+            showBanner(`Prefilled ${a.model || a.type || a.ip} (${a.ip} · ${a.connection_hint})`);
+        }
+
+        document.getElementById("btn-scan-lan").addEventListener("click", async () => {
+            const btn = document.getElementById("btn-scan-lan");
+            const status = document.getElementById("discover-status");
+            const res = document.getElementById("discover-results");
+            const probe = document.getElementById("discover-scan-subnets").checked;
+            const subnet = document.getElementById("discover-subnet").value.trim();
+            btn.disabled = true; status.textContent = "Scanning LAN…"; res.innerHTML = "";
+            try {
+                const qs = new URLSearchParams({ timeout: "3.0", scan_subnets: probe ? "true" : "false" });
+                if (subnet) qs.set("subnet", subnet);
+                const resp = await fetch(`/discover?${qs.toString()}`);
+                const data = await resp.json();
+                lastScanned = data.appliances || [];
+                status.textContent = lastScanned.length ? `Found ${lastScanned.length} appliance(s) — click to prefill:` : "No Home Connect appliances found";
+                res.innerHTML = lastScanned.map((a, i) => {
+                    const title = [a.brand || "Home Connect", a.model || a.type || "", a.ip, a.connection_hint].filter(Boolean).join(" · ");
+                    return `<button type="button" class="m3-chip" onclick="applyScannedAppliance(${i})">${escapeHtml(title)}</button>`;
+                }).join("");
+            } catch (e) { status.textContent = "Scan error"; }
+            finally { btn.disabled = false; }
+        });
+
+        function setFb(id, cls, msg) {
+            const el = document.getElementById(id);
+            el.className = "feedback-box " + cls;
+            el.innerHTML = msg;
+        }
+
+        document.getElementById("btn-upload-zip").addEventListener("click", async () => {
+            const fileInput = document.getElementById("zip-file");
+            if (!fileInput.files.length) { setFb("zip-feedback", "error", "Select a .zip or .json file first."); return; }
+            const fd = new FormData();
+            fd.append("file", fileInput.files[0]);
+            const hostsRaw = document.getElementById("zip-hosts").value.trim();
+            const url = hostsRaw ? `/setup/upload-profile?hosts_json=${encodeURIComponent(hostsRaw)}` : "/setup/upload-profile";
+            setFb("zip-feedback", "info", "Parsing profile and extracting keys…");
+            const resp = await fetch(url, { method: "POST", body: fd });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) { setFb("zip-feedback", "error", escapeHtml(data.error || data.detail || "Import failed")); return; }
+            await loadStatusAndDevices();
+            closeAddModal();
+            showBanner(`Imported ${data.imported} appliance(s)! Set static IP in Settings if not provided.`);
+        });
+
+        async function loadSavedProfiles() {
+            const box = document.getElementById("saved-profiles-list");
+            try {
+                const resp = await fetch("/setup/profiles");
+                const data = await resp.json();
+                const files = data.files || [];
+                if (!files.length) {
+                    box.innerHTML = "<span>No saved profile backups in <code>/data/profiles</code> yet.</span>";
+                    return;
+                }
+                box.innerHTML = files.map(f => {
+                    const kb = Math.max(1, Math.round((f.size_bytes || 0) / 1024));
+                    const fnEnc = encodeURIComponent(f.filename);
+                    return `<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; background:var(--m3-surface); border:1px solid var(--m3-outline-variant); border-radius:12px; flex-wrap:wrap;">
+                        <div style="min-width:0; flex:1;">
+                            <div style="font-weight:600; color:var(--m3-on-surface); word-break:break-all;">${escapeHtml(f.filename)}</div>
+                            <div style="font-size:11px;">${kb} KB · ${escapeHtml(f.kind || "")}</div>
+                        </div>
+                        <div style="display:flex; gap:6px;">
+                            <a class="m3-btn-tonal m3-btn-sm" href="/setup/profiles/${fnEnc}" download="${escapeHtml(f.filename)}" style="text-decoration:none;">⬇ Download</a>
+                            <button type="button" class="m3-btn-tonal m3-btn-sm" onclick="importSavedProfile('${fnEnc}')">↻ Import</button>
+                            <button type="button" class="m3-btn-tonal m3-btn-sm" onclick="deleteSavedProfile('${fnEnc}')">🗑</button>
+                        </div>
+                    </div>`;
+                }).join("");
+            } catch (_) {
+                box.textContent = "Could not load saved profile backups.";
+            }
+        }
+
+        async function importSavedProfile(fnEnc) {
+            setFb("zip-feedback", "info", "Importing saved profile…");
+            const resp = await fetch(`/setup/profiles/${fnEnc}/import`, { method: "POST" });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) { setFb("zip-feedback", "error", escapeHtml(data.error || data.detail || "Import failed")); return; }
+            await loadStatusAndDevices();
+            closeAddModal();
+            showBanner(`Imported ${data.imported} appliance(s) from backup!`);
+        }
+
+        async function deleteSavedProfile(fnEnc) {
+            const resp = await fetch(`/setup/profiles/${fnEnc}`, { method: "DELETE" });
+            if (resp.ok) await loadSavedProfiles();
+        }
+
+        document.getElementById("btn-refresh-profiles").addEventListener("click", loadSavedProfiles);
+
+        // Embedded CDP Browser Logic
+        let cdpWs = null;
+        let cdpSessionId = null;
+        let cdpDims = { w: 500, h: 680 };
+
+        function stopEmbeddedBrowser() {
+            if (cdpWs) {
+                try { cdpWs.close(); } catch (_) {}
+                cdpWs = null;
+            }
+            if (cdpSessionId) {
+                const sid = cdpSessionId;
+                cdpSessionId = null;
+                fetch(`/setup/cloud/browser/${encodeURIComponent(sid)}/stop`, { method: "POST" }).catch(() => {});
+            }
+            document.getElementById("embedded-browser-box").style.display = "none";
+            document.getElementById("btn-embedded-stop").style.display = "none";
+            document.getElementById("btn-embedded-login").disabled = false;
+        }
+
+        function mapCoords(e) {
+            const img = document.getElementById("cdp-screen");
+            const rect = img.getBoundingClientRect();
+            return {
+                x: ((e.clientX - rect.left) / Math.max(rect.width, 1)) * cdpDims.w,
+                y: ((e.clientY - rect.top) / Math.max(rect.height, 1)) * cdpDims.h,
+            };
+        }
+
+        document.getElementById("btn-embedded-login").addEventListener("click", async () => {
+            stopEmbeddedBrowser();
+            const region = document.getElementById("cloud-region").value;
+            const target = document.getElementById("cloud-target").value;
+            const btn = document.getElementById("btn-embedded-login");
+            btn.disabled = true;
+            setFb("cloud-feedback", "info", "Starting built-in browser session…");
+            try {
+                const resp = await fetch("/setup/cloud/browser/start", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ region, target }),
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) {
+                    setFb("cloud-feedback", "error", escapeHtml(data.error || data.detail || "Could not start browser"));
+                    btn.disabled = false;
+                    return;
+                }
+                cdpSessionId = data.session_id;
+                cdpDims = { w: data.width || 500, h: data.height || 680 };
+                document.getElementById("embedded-browser-box").style.display = "block";
+                document.getElementById("btn-embedded-stop").style.display = "inline-flex";
+                setFb("cloud-feedback", "info", "Sign in below — the server will automatically fetch keys and XML profiles.");
+
+                const wsProto = location.protocol === "https:" ? "wss:" : "ws:";
+                cdpWs = new WebSocket(`${wsProto}//${location.host}/setup/cloud/browser/${encodeURIComponent(cdpSessionId)}/ws`);
+                cdpWs.onmessage = async (ev) => {
+                    let msg;
+                    try { msg = JSON.parse(ev.data); } catch (_) { return; }
+                    if (msg.type === "frame" && msg.data) {
+                        document.getElementById("cdp-screen").src = "data:image/jpeg;base64," + msg.data;
+                    } else if (msg.type === "url") {
+                        document.getElementById("cdp-url-label").textContent = msg.url || "Home Connect Login";
+                    } else if (msg.type === "status") {
+                        setFb("cloud-feedback", "info", escapeHtml(msg.message || ""));
+                    } else if (msg.type === "error") {
+                        setFb("cloud-feedback", "error", escapeHtml(msg.message || "Browser error"));
+                        stopEmbeddedBrowser();
+                    } else if (msg.type === "completed") {
+                        stopEmbeddedBrowser();
+                        await loadSavedProfiles();
+                        await loadStatusAndDevices();
+                        closeAddModal();
+                        const extra = (msg.saved_files && msg.saved_files.length) ? ` (saved ${msg.saved_files.length} backup file(s))` : "";
+                        showBanner(`Imported ${msg.imported} appliance(s) via built-in browser${extra}!`);
+                    }
+                };
+                cdpWs.onclose = () => { btn.disabled = false; };
+                document.getElementById("cdp-screen").focus();
+            } catch (e) {
+                setFb("cloud-feedback", "error", "Failed to connect to built-in browser.");
+                btn.disabled = false;
+            }
+        });
+
+        document.getElementById("btn-embedded-stop").addEventListener("click", stopEmbeddedBrowser);
+        document.getElementById("btn-embedded-reload").addEventListener("click", () => {
+            if (cdpWs && cdpWs.readyState === 1) cdpWs.send(JSON.stringify({ type: "reload" }));
+        });
+
+        const cdpImg = document.getElementById("cdp-screen");
+        let isDraggingCdp = false;
+        let lastMoveSentAt = 0;
+
+        cdpImg.addEventListener("dragstart", (e) => e.preventDefault());
+        cdpImg.addEventListener("pointerdown", (e) => {
+            e.preventDefault();
+            cdpImg.focus();
+            isDraggingCdp = true;
+            try { cdpImg.setPointerCapture(e.pointerId); } catch (_) {}
+            if (!cdpWs || cdpWs.readyState !== 1) return;
+            const pt = mapCoords(e);
+            cdpWs.send(JSON.stringify({ type: "mouse", event: "mousePressed", x: pt.x, y: pt.y, button: "left", buttons: 1, clickCount: 1 }));
+        });
+        cdpImg.addEventListener("pointermove", (e) => {
+            if (!cdpWs || cdpWs.readyState !== 1) return;
+            const now = Date.now();
+            const interval = isDraggingCdp ? 20 : 80;
+            if (now - lastMoveSentAt < interval) return;
+            lastMoveSentAt = now;
+            const pt = mapCoords(e);
+            cdpWs.send(JSON.stringify({
+                type: "mouse",
+                event: "mouseMoved",
+                x: pt.x,
+                y: pt.y,
+                button: isDraggingCdp ? "left" : "none",
+                buttons: isDraggingCdp ? 1 : 0,
+                clickCount: 0,
+            }));
+        });
+        function finishCdpPointer(e) {
+            const wasDragging = isDraggingCdp;
+            isDraggingCdp = false;
+            try { cdpImg.releasePointerCapture(e.pointerId); } catch (_) {}
+            if (!wasDragging || !cdpWs || cdpWs.readyState !== 1) return;
+            const pt = mapCoords(e);
+            cdpWs.send(JSON.stringify({ type: "mouse", event: "mouseMoved", x: pt.x, y: pt.y, button: "left", buttons: 1, clickCount: 0 }));
+            cdpWs.send(JSON.stringify({ type: "mouse", event: "mouseReleased", x: pt.x, y: pt.y, button: "left", buttons: 0, clickCount: 1 }));
+        }
+        cdpImg.addEventListener("pointerup", finishCdpPointer);
+        cdpImg.addEventListener("pointercancel", finishCdpPointer);
+        cdpImg.addEventListener("wheel", (e) => {
+            if (!cdpWs || cdpWs.readyState !== 1) return;
+            e.preventDefault();
+            const pt = mapCoords(e);
+            cdpWs.send(JSON.stringify({ type: "mouse", event: "mouseWheel", x: pt.x, y: pt.y, deltaY: e.deltaY }));
+        }, { passive: false });
+
+        const SPECIAL_KEYS = {
+            Backspace: 8, Tab: 9, Enter: 13, Escape: 27,
+            ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Delete: 46,
+        };
+        cdpImg.addEventListener("keydown", (e) => {
+            if (!cdpWs || cdpWs.readyState !== 1) return;
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "v") return; // handled by paste listener
+            if (SPECIAL_KEYS[e.key]) {
+                e.preventDefault();
+                cdpWs.send(JSON.stringify({ type: "key", key: e.key, code: e.code, keyCode: SPECIAL_KEYS[e.key] }));
+            } else if (e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                e.preventDefault();
+                cdpWs.send(JSON.stringify({ type: "text", text: e.key }));
+            }
+        });
+        cdpImg.addEventListener("paste", (e) => {
+            if (!cdpWs || cdpWs.readyState !== 1) return;
+            const txt = (e.clipboardData || window.clipboardData).getData("text");
+            if (txt) {
+                e.preventDefault();
+                cdpWs.send(JSON.stringify({ type: "text", text: txt }));
+            }
+        });
+
+        function sendHelperText() {
+            const inp = document.getElementById("cdp-paste-input");
+            const txt = inp.value;
+            if (!txt || !cdpWs || cdpWs.readyState !== 1) return;
+            cdpWs.send(JSON.stringify({ type: "text", text: txt }));
+            inp.value = "";
+            cdpImg.focus();
+        }
+        document.getElementById("btn-cdp-send-text").addEventListener("click", sendHelperText);
+        document.getElementById("cdp-paste-input").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") { e.preventDefault(); sendHelperText(); }
+        });
+
+        document.getElementById("btn-cloud-login").addEventListener("click", async () => {
+            const region = document.getElementById("cloud-region").value;
+            const target = document.getElementById("cloud-target").value;
+            const resp = await fetch("/setup/cloud/start", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ region, target }),
+            });
+            const data = await resp.json();
+            if (!resp.ok) { setFb("url-feedback", "error", escapeHtml(data.error || "Failed")); return; }
+            activeCloudState = data.state;
+            document.getElementById("cloud-auth-link").href = data.authorize_url;
+            document.getElementById("cloud-login-box").style.display = "block";
+            window.open(data.authorize_url, "_blank", "noopener,noreferrer");
+        });
+
+        document.getElementById("btn-cloud-exchange").addEventListener("click", async () => {
+            const redirect_url = document.getElementById("cloud-redirect").value.trim();
+            const region = document.getElementById("cloud-region").value;
+            const target = document.getElementById("cloud-target").value;
+            if (!redirect_url) { setFb("url-feedback", "error", "Paste the hcauth://auth/prod?code=... URL first."); return; }
+            setFb("url-feedback", "info", "Downloading keys & XML profiles from Home Connect Cloud and saving backup…");
+            const resp = await fetch("/setup/cloud/exchange", {
+                method: "POST", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ redirect_url, state: activeCloudState, region, target }),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) { setFb("url-feedback", "error", escapeHtml(data.error || data.detail || "Exchange failed")); return; }
+            await loadSavedProfiles();
+            await loadStatusAndDevices();
+            closeAddModal();
+            const extra = (data.saved_files && data.saved_files.length) ? ` (saved ${data.saved_files.length} backup file(s))` : "";
+            showBanner(`Imported ${data.imported} appliance(s) from Home Connect Cloud${extra}!`);
+        });
+
+        document.getElementById("btn-manual-pair").addEventListener("click", async () => {
+            const payload = {
+                host: document.getElementById("man-host").value.trim(),
+                haid: document.getElementById("man-haid").value.trim(),
+                name: document.getElementById("man-name").value.trim() || null,
+                appliance_type: document.getElementById("man-type").value,
+                model: document.getElementById("man-model").value.trim() || null,
+                connection_type: document.getElementById("man-conn").value,
+                psk64: document.getElementById("man-psk").value.trim(),
+                iv64: document.getElementById("man-iv").value.trim(),
+            };
+            const resp = await fetch("/setup/pair", {
+                method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+            });
+            const data = await resp.json().catch(() => ({}));
+            if (!resp.ok) { setFb("man-feedback", "error", escapeHtml(data.error || data.detail || "Failed")); return; }
+            await loadStatusAndDevices();
+            closeAddModal();
+            showBanner("Appliance saved and connecting…");
+        });
+
+        // Device Details Modal
+        function openDeviceModal(id, tab = "controls") {
+            currentDevice = devices.find(d => d.device_id === id);
+            if (!currentDevice) return;
+            document.getElementById("modal-icon").textContent = CATEGORY_ICONS[currentDevice.category] || "🔌";
+            document.getElementById("modal-title").textContent = currentDevice.name;
+            document.getElementById("modal-tech-badge").textContent = `${currentDevice.brand} · ${currentDevice.vib || currentDevice.type}`;
+            document.getElementById("edit-name").value = currentDevice.name;
+            document.getElementById("edit-host").value = currentDevice.host;
+            document.getElementById("edit-conn").value = currentDevice.connection_type;
+            document.getElementById("edit-haid").value = currentDevice.haid;
+            document.getElementById("btn-export-diag").href = `/devices/${currentDevice.device_id}/diagnostics`;
+            renderDeviceModal();
+            switchDetailTab(tab);
+            document.getElementById("device-modal").classList.add("open");
+        }
+        function closeDeviceModal() {
+            if (historyChart) { historyChart.destroy(); historyChart = null; }
+            document.getElementById("device-modal").classList.remove("open");
+            currentDevice = null;
+        }
+        function switchDetailTab(tab) {
+            document.querySelectorAll("#detail-tabs .tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+            document.querySelectorAll(".detail-tab-pane").forEach(p => p.style.display = p.id === "tab-" + tab ? "block" : "none");
+            if (tab === "stats" && currentDevice) loadDeviceStats(currentDevice.device_id, Number(document.getElementById("stats-days").value));
+            if (tab === "history" && currentDevice) loadHistory(currentDevice.device_id, Number(document.getElementById("history-hours").value));
+            if (tab === "features" && currentDevice) loadFeatures(currentDevice.device_id);
+        }
+        document.querySelectorAll("#detail-tabs .tab-btn").forEach(b => b.addEventListener("click", () => switchDetailTab(b.dataset.tab)));
+
+        function renderDeviceModal() {
+            if (!currentDevice) return;
+            const st = currentDevice.state || {};
+            const isHob = (currentDevice.type || "").toLowerCase() === "hob" || (currentDevice.type || "").toLowerCase() === "cooktop";
+            const alert = document.getElementById("modal-alert");
+            if (!currentDevice.connected && currentDevice.last_error) {
+                alert.className = "feedback-box error";
+                alert.innerHTML = `<strong>⚠️ Connection issue:</strong> ${escapeHtml(currentDevice.last_error)}`;
+            } else { alert.className = "feedback-box"; alert.innerHTML = ""; }
+
+            const items = [
+                ["Status", currentDevice.connected ? (st.OperationState || "Connected") : "Offline"],
+                ["Power", st.PowerState || "—"],
+                ["Door", st.DoorState || "—"],
+                ["Program", st.ActiveProgramLabel || st.SelectedProgramLabel || formatEnum(st.ActiveProgram || st.SelectedProgram) || "—"],
+            ];
+            if (st.CurrentTemperature != null) items.push(["Current Temp", `${st.CurrentTemperature} °C`]);
+            if (st.TargetTemperature != null) items.push(["Target Temp", `${st.TargetTemperature} °C`]);
+            if (st.RemainingSeconds != null) items.push(["Remaining", formatSec(st.RemainingSeconds)]);
+            if (st.MeatprobeTemperature != null) items.push(["Meat Probe", `${st.MeatprobeTemperature} °C`]);
+            if (st.RemoteControlStartAllowed != null) items.push(["Remote Start", st.RemoteControlStartAllowed ? "Allowed" : "Off"]);
+            document.getElementById("modal-telemetry").innerHTML = items.map(([k, v]) => `<div class="info-box"><div class="info-label">${escapeHtml(k)}</div><div class="info-val">${escapeHtml(v)}</div></div>`).join("");
+
+            const box = document.getElementById("modal-controls-box");
+            const activeEvents = st.ActiveEvents || [];
+            const eventsHtml = activeEvents.length ? `
+                <div class="hint-box" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span><strong>🔔 Active event:</strong> ${escapeHtml(activeEvents.map(ev => formatEnum(ev.label)).join(", "))}</span>
+                    <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Command.AcknowledgeEvent', value:true})">Acknowledge</button>
+                </div>` : "";
+            const nextPower = st.PowerState === "On" ? "Standby" : "On";
+            const powerBtn = (st.PowerOptions && st.PowerOptions.includes("On") && st.PowerOptions.includes("Standby"))
+                ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Setting.PowerState', value:'${nextPower}'})">${st.PowerState === "On" ? "💤 Standby" : "⚡ Power On"}</button>`
+                : "";
+            const timerHtml = st.AlarmClockSupported ? `
+                <div class="form-group">
+                    <label>Kitchen Timer (minutes)</label>
+                    <div style="display:flex; gap:6px;">
+                        <input id="dev-set-alarm" type="number" min="0" max="1440" step="1" value="${st.AlarmClockSeconds ? Math.round(st.AlarmClockSeconds/60) : 0}">
+                        <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Setting.AlarmClock', value:Number(document.getElementById('dev-set-alarm').value)*60})">Set</button>
+                    </div>
+                </div>` : "";
+
+            if (isHob) {
+                const nextBridge = st.BridgeZoneMode === "JoinMode" ? "SplitMode" : "JoinMode";
+                box.innerHTML = `
+                    <div class="hint-box"><strong>Safety notice (EX877LYV1E/01):</strong> Induction hob heating zones cannot be started remotely via Home Connect. Live zone telemetry and safe settings are shown below.</div>
+                    ${eventsHtml}
+                    ${renderHobZonesHtml(st.Zones)}
+                    <div class="controls-row">
+                        ${st.ChildLock !== undefined ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Setting.ChildLock', value:${!st.ChildLock}})">${st.ChildLock ? "🔓 Unlock Child Lock" : "🔒 Child Lock"}</button>` : ""}
+                        ${st.BridgeZoneSupported ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'Cooking.Hob.Setting.BridgeZoneMode', value:'${nextBridge}'})">🔗 Bridge Zones: ${escapeHtml(st.BridgeZoneMode || "SplitMode")}</button>` : ""}
+                        <button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/refresh')">🔄 Refresh</button>
+                    </div>
+                    ${timerHtml ? `<div class="form-grid" style="margin-top:6px;">${timerHtml}</div>` : ""}`;
+            } else {
+                box.innerHTML = `
+                    <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; color:var(--m3-on-surface-variant);">Oven Controls</div>
+                    ${eventsHtml}
+                    <div class="controls-row">
+                        ${st.Programs && st.Programs.length ? `
+                            <select class="m3-select m3-select-sm" onchange="if(this.value) runAction(${currentDevice.device_id}, '/select-program', {program:this.value})">
+                                <option value="">Select program…</option>
+                                ${renderProgramOptions(st.Programs, st.SelectedProgram)}
+                            </select>
+                        ` : ""}
+                        <button class="m3-btn-filled" onclick="runAction(${currentDevice.device_id}, '/start')">▶ Start</button>
+                        <button class="m3-btn-tonal" onclick="runAction(${currentDevice.device_id}, '/pause')">⏸ Pause</button>
+                        <button class="m3-btn-danger" onclick="runAction(${currentDevice.device_id}, '/stop')">⏹ Stop</button>
+                        ${powerBtn}
+                        ${st.LightSettingFeature ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/light', {on:${!st.InteriorLightOn}})">${st.InteriorLightOn ? "🌑 Light Off" : "💡 Light On"}</button>` : ""}
+                        ${st.FastPreHeatSupported ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'Cooking.Oven.Option.FastPreHeat', value:${!st.FastPreHeat}})">${st.FastPreHeat ? "🔥 Fast Pre-Heat: On" : "🔥 Fast Pre-Heat: Off"}</button>` : ""}
+                        ${st.ChildLock !== undefined ? `<button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Setting.ChildLock', value:${!st.ChildLock}})">${st.ChildLock ? "🔓 Unlock Child Lock" : "🔒 Child Lock"}</button>` : ""}
+                        <button class="m3-btn-outlined" onclick="runAction(${currentDevice.device_id}, '/refresh')">🔄 Refresh</button>
+                    </div>
+                    <div class="form-grid" style="margin-top:6px;">
+                        <div class="form-group">
+                            <label>Setpoint Temperature (°C)</label>
+                            <div style="display:flex; gap:6px;">
+                                <input id="oven-set-temp" type="number" min="30" max="300" step="5" value="${st.TargetTemperature != null ? st.TargetTemperature : 180}">
+                                <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'Cooking.Oven.Option.SetpointTemperature', value:Number(document.getElementById('oven-set-temp').value)})">Set</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Duration (minutes)</label>
+                            <div style="display:flex; gap:6px;">
+                                <input id="oven-set-dur" type="number" min="1" max="600" step="1" value="${st.DurationSeconds ? Math.round(st.DurationSeconds/60) : 30}">
+                                <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Option.Duration', value:Number(document.getElementById('oven-set-dur').value)*60})">Set</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Delayed Start (minutes from now)</label>
+                            <div style="display:flex; gap:6px;">
+                                <input id="oven-set-delay" type="number" min="0" max="1439" step="1" value="${st.StartInRelativeSeconds ? Math.round(st.StartInRelativeSeconds/60) : 0}">
+                                <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'BSH.Common.Option.StartInRelative', value:Number(document.getElementById('oven-set-delay').value)*60})">Set</button>
+                            </div>
+                        </div>
+                        ${st.MeatProbeTargetSupported ? `
+                            <div class="form-group">
+                                <label>Meat Probe Target (°C)${st.MeatprobePlugged ? " · Plugged in" : ""}</label>
+                                <div style="display:flex; gap:6px;">
+                                    <input id="oven-set-probe" type="number" min="30" max="99" step="1" value="${st.MeatProbeTarget != null ? st.MeatProbeTarget : 65}">
+                                    <button class="m3-btn-tonal m3-btn-sm" onclick="runAction(${currentDevice.device_id}, '/set', {feature:'Cooking.Oven.Option.MeatProbeTemperature', value:Number(document.getElementById('oven-set-probe').value)})">Set</button>
+                                </div>
+                            </div>
+                        ` : ""}
+                        ${timerHtml}
+                    </div>`;
+            }
+        }
+
+        document.getElementById("btn-save-device").addEventListener("click", async () => {
+            if (!currentDevice) return;
+            const resp = await fetch(`/devices/${currentDevice.device_id}`, {
+                method: "PATCH", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: document.getElementById("edit-name").value.trim(),
+                    host: document.getElementById("edit-host").value.trim(),
+                    connection_type: document.getElementById("edit-conn").value,
+                }),
+            });
+            if (resp.ok) { showBanner("Settings saved"); await loadStatusAndDevices(); }
+        });
+
+        document.getElementById("btn-delete-device").addEventListener("click", async () => {
+            if (!currentDevice || !confirm(`Delete ${currentDevice.name}?`)) return;
+            const resp = await fetch(`/devices/${currentDevice.device_id}`, { method: "DELETE" });
+            if (resp.ok) { closeDeviceModal(); showBanner("Appliance deleted"); await loadStatusAndDevices(); }
+        });
+
+        document.getElementById("btn-refresh-all").addEventListener("click", async () => {
+            await fetch("/refresh", { method: "POST" });
+            await loadStatusAndDevices();
+            showBanner("Refreshed appliances");
+        });
+
+        async function loadFeatures(id) {
+            const resp = await fetch(`/devices/${id}/features`);
+            currentFeatures = (await resp.json()).features || [];
+            renderFeaturesTable();
+        }
+        function renderFeatureValueCell(f) {
+            const isHob = currentDevice && ["hob", "cooktop"].includes((currentDevice.type || "").toLowerCase());
+            const writable = ["readwrite", "writeonly"].includes((f.access || "").toLowerCase());
+            const unsafeHobProg = isHob && (f.kind === "active_program" || f.kind === "selected_program");
+            if (!writable || unsafeHobProg || f.kind === "program") {
+                return `<strong>${escapeHtml(f.value == null ? "—" : f.value)}</strong>`;
+            }
+            const nameJson = JSON.stringify(f.name).replace(/"/g, "&quot;");
+            if (f.values && typeof f.values === "object" && Object.keys(f.values).length && Object.keys(f.values).length <= 40) {
+                const opts = Object.values(f.values).map(v => `<option value="${escapeHtml(v)}" ${String(f.value) === String(v) ? "selected" : ""}>${escapeHtml(v)}</option>`).join("");
+                return `<select class="m3-select m3-select-sm" style="max-width:190px;" onchange="if(this.value) setFeatureFromTable(${nameJson}, this.value)">${opts}</select>`;
+            }
+            if (f.protocol_type === "Boolean") {
+                const on = f.value === true || String(f.value).toLowerCase() === "true";
+                return `<button class="m3-btn-tonal m3-btn-sm" onclick="setFeatureFromTable(${nameJson}, ${!on})">${on ? "On → Off" : "Off → On"}</button>`;
+            }
+            if (f.protocol_type === "Integer" || f.protocol_type === "Float") {
+                const inpId = `feat-inp-${f.uid}`;
+                return `<div style="display:flex; gap:4px; align-items:center;">
+                    <input id="${inpId}" class="m3-input" type="number" value="${f.value != null ? escapeHtml(f.value) : ""}" ${f.min != null ? `min="${f.min}"` : ""} ${f.max != null ? `max="${f.max}"` : ""} style="width:90px; min-height:28px; padding:3px 6px; font-size:12px;">
+                    <button class="m3-btn-tonal m3-btn-sm" onclick="setFeatureFromTable(${nameJson}, Number(document.getElementById('${inpId}').value))">Set</button>
+                </div>`;
+            }
+            return `<strong>${escapeHtml(f.value == null ? "—" : f.value)}</strong>`;
+        }
+        async function setFeatureFromTable(featureName, value) {
+            if (!currentDevice) return;
+            const ok = await runAction(currentDevice.device_id, "/set", { feature: featureName, value });
+            if (ok) await loadFeatures(currentDevice.device_id);
+        }
+        function renderFeaturesTable() {
+            const q = (document.getElementById("feature-search").value || "").trim().toLowerCase();
+            const rows = q ? currentFeatures.filter(f => f.name.toLowerCase().includes(q)) : currentFeatures;
+            document.getElementById("features-table-wrap").innerHTML = `
+                <table class="m3-table">
+                    <thead><tr><th>UID</th><th>Feature</th><th>Access</th><th>Value / Control</th></tr></thead>
+                    <tbody>${rows.map(f => `<tr><td>${f.uid}</td><td>${escapeHtml(f.name)}</td><td>${escapeHtml(f.access)}</td><td>${renderFeatureValueCell(f)}</td></tr>`).join("")}</tbody>
+                </table>`;
+        }
+        document.getElementById("feature-search").addEventListener("input", renderFeaturesTable);
+
+        async function ensureChartJs() {
+            if (chartJsLoaded) return;
+            for (const src of [
+                "https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js",
+                "https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"
+            ]) {
+                const s = document.createElement("script"); s.src = src;
+                await new Promise((res, rej) => { s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+            }
+            chartJsLoaded = true;
+        }
+
+        async function loadHistory(id, hours) {
+            const msg = document.getElementById("history-msg");
+            msg.textContent = "Loading history…";
+            try {
+                await ensureChartJs();
+                const rows = ((await (await fetch(`/devices/${id}/history?hours=${hours}`)).json()).history || []).slice().reverse();
+                if (!rows.length) { msg.textContent = "No history recorded yet."; if (historyChart) { historyChart.destroy(); historyChart = null; } return; }
+                msg.textContent = `${rows.length} points`;
+                if (historyChart) historyChart.destroy();
+                historyChart = new Chart(document.getElementById("history-chart").getContext("2d"), {
+                    type: "line",
+                    data: {
+                        labels: rows.map(r => new Date(r.timestamp)),
+                        datasets: [
+                            { label: "Current Temp (°C)", data: rows.map(r => r.current_temperature), borderColor: "#0284c7", pointRadius: 0 },
+                            { label: "Target Temp (°C)", data: rows.map(r => r.target_temperature), borderColor: "#d94e1f", borderDash: [5, 5], pointRadius: 0 },
+                            { label: "Progress (%)", data: rows.map(r => r.progress_percent), borderColor: "#15803d", pointRadius: 0 },
+                        ],
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: "time" } } },
+                });
+            } catch (e) { msg.textContent = "Chart error"; }
+        }
+        document.getElementById("history-hours").addEventListener("change", () => { if (currentDevice) loadHistory(currentDevice.device_id, Number(document.getElementById("history-hours").value)); });
+
+        async function loadDeviceStats(id, days) {
+            const st = await (await fetch(`/devices/${id}/statistics?days=${days}`)).json();
+            document.getElementById("stats-kpis").innerHTML = [
+                ["Total Runs", st.total_runs], ["Completed / Aborted", `${st.completed_runs} / ${st.aborted_runs}`],
+                ["Total Runtime", `${st.total_duration_minutes}m`], ["Avg Duration", `${st.avg_duration_minutes}m`],
+            ].map(([k, v]) => `<div class="info-box"><div class="info-label">${k}</div><div class="info-val">${v}</div></div>`).join("");
+            document.getElementById("stats-runs-list").innerHTML = renderRunsTable(st.recent_runs);
+            try {
+                await ensureChartJs();
+                if (statsProgramChart) statsProgramChart.destroy();
+                const progs = st.by_program || [];
+                statsProgramChart = new Chart(document.getElementById("stats-program-chart").getContext("2d"), {
+                    type: "doughnut",
+                    data: { labels: progs.length ? progs.map(p => p.program) : ["No data"], datasets: [{ data: progs.length ? progs.map(p => p.count) : [1], backgroundColor: ["#1a658f", "#d94e1f", "#15803d", "#0284c7", "#d97706"] }] },
+                    options: { responsive: true, maintainAspectRatio: false },
+                });
+            } catch (_) {}
+        }
+        document.getElementById("stats-days").addEventListener("change", () => { if (currentDevice) loadDeviceStats(currentDevice.device_id, Number(document.getElementById("stats-days").value)); });
+
+        function renderRunsTable(runs) {
+            if (!runs || !runs.length) return `<div style="padding:14px; text-align:center; color:var(--m3-on-surface-variant);">No runs logged yet.</div>`;
+            return `<table class="m3-table"><thead><tr><th>Program</th><th>Started</th><th>Duration</th><th>Outcome</th></tr></thead><tbody>
+                ${runs.map(r => `<tr><td><strong>${escapeHtml(r.program)}</strong></td><td>${new Date(r.started_at).toLocaleString()}</td><td>${r.duration_minutes}m</td><td>${escapeHtml(r.outcome)}</td></tr>`).join("")}
+            </tbody></table>`;
+        }
+
+        // MQTT Modal
+        async function openMqttModal() {
+            const cfg = await (await fetch("/settings/mqtt")).json();
+            const st = cfg.status || {};
+            document.getElementById("mqtt-info-grid").innerHTML = [
+                ["Status", st.connected ? "🟢 Connected" : "🔴 Disconnected"],
+                ["Broker", `${st.host}:${st.port}`],
+                ["Discovery Docs", st.discovery_devices || 0],
+                ["Error", st.last_error || "None"],
+            ].map(([k, v]) => `<div class="info-box"><div class="info-label">${k}</div><div class="info-val">${escapeHtml(v)}</div></div>`).join("");
+            document.getElementById("mqtt-host").value = cfg.mqtt_host || "";
+            document.getElementById("mqtt-port").value = cfg.mqtt_port || 1883;
+            document.getElementById("mqtt-user").value = cfg.mqtt_username || "";
+            document.getElementById("mqtt-pass").value = cfg.mqtt_password || "";
+            document.getElementById("mqtt-topic").value = cfg.mqtt_topic || "homeconnect";
+            document.getElementById("mqtt-hass-prefix").value = cfg.hass_prefix || "homeassistant";
+            document.getElementById("mqtt-scope").value = cfg.hass_discovery || "curated";
+            document.getElementById("mqtt-modal").classList.add("open");
+        }
+        function closeMqttModal() { document.getElementById("mqtt-modal").classList.remove("open"); }
+        document.getElementById("btn-mqtt-save").addEventListener("click", async () => {
+            const resp = await fetch("/settings/mqtt", {
+                method: "PUT", headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    mqtt_enabled: true,
+                    mqtt_host: document.getElementById("mqtt-host").value.trim(),
+                    mqtt_port: Number(document.getElementById("mqtt-port").value),
+                    mqtt_username: document.getElementById("mqtt-user").value.trim(),
+                    mqtt_password: document.getElementById("mqtt-pass").value,
+                    mqtt_topic: document.getElementById("mqtt-topic").value.trim(),
+                    hass_prefix: document.getElementById("mqtt-hass-prefix").value.trim(),
+                    hass_discovery: document.getElementById("mqtt-scope").value,
+                }),
+            });
+            const data = await resp.json();
+            setFb("mqtt-feedback", resp.ok ? "success" : "error", resp.ok ? "Saved and reconnecting…" : "Failed");
+            await loadStatusAndDevices();
+        });
+        document.getElementById("btn-mqtt-republish").addEventListener("click", async () => {
+            await fetch("/settings/mqtt/republish", { method: "POST" });
+            setFb("mqtt-feedback", "success", "Republished Home Assistant discovery & state topics.");
+            await loadStatusAndDevices();
+        });
+
+        // Global stats modal
+        function closeGlobalStatsModal() { document.getElementById("global-stats-modal").classList.remove("open"); }
+        async function loadGlobalStats(days) {
+            const st = await (await fetch(`/statistics?days=${days}`)).json();
+            document.getElementById("global-stats-kpis").innerHTML = [
+                ["Total Runs", st.total_runs], ["Total Runtime", `${st.total_duration_minutes}m`],
+            ].map(([k, v]) => `<div class="info-box"><div class="info-label">${k}</div><div class="info-val">${v}</div></div>`).join("");
+            document.getElementById("global-stats-runs").innerHTML = renderRunsTable(st.recent_runs);
+        }
+        document.getElementById("btn-global-stats").addEventListener("click", () => {
+            document.getElementById("global-stats-modal").classList.add("open");
+            loadGlobalStats(Number(document.getElementById("global-stats-days").value));
+        });
+        document.getElementById("global-stats-days").addEventListener("change", () => loadGlobalStats(Number(document.getElementById("global-stats-days").value)));
+
+        document.querySelectorAll(".modal").forEach(m => m.addEventListener("click", e => { if (e.target === m) m.classList.remove("open"); }));
+        document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".modal.open").forEach(m => m.classList.remove("open")); });
+
+        initTheme();
+        loadStatusAndDevices();
+        connectSSE();
+        setInterval(loadStatusAndDevices, 30000);
+    </script>
+</body>
+</html>

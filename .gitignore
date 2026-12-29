@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.zip
+*.psk
+*.key
+.env
+.venv/
+.pytest_cache/
+data/
+secrets/
+profiles/
+*.egg-info/
+build/
+dist/

@@ -1,0 +1,29 @@
+services:
+  homeconnect-local:
+    image: homeconnect-local:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: HomeConnect-Local-Server
+    restart: unless-stopped
+    # Host networking påkrævet til mDNS (_homeconnect._tcp) LAN discovery på QNAP
+    network_mode: host
+    environment:
+      - TZ=Europe/Copenhagen
+      - HC_PORT=5002
+      - EXTERNAL_PORT=5002
+      - PURGE_DAYS=30
+      - HOME_NAME=Home Connect Local Server
+      # Ekstern MQTT broker (f.eks. QNAP eclipse-mosquitto-1)
+      - MQTT_ENABLED=true
+      - MQTT_HOST=10.0.0.181
+      - MQTT_PORT=1883
+      - MQTT_TOPIC=homeconnect
+      - HASS_PREFIX=homeassistant
+      - HASS_DISCOVERY=curated
+    volumes:
+      - homeconnect-data:/data
+
+volumes:
+  homeconnect-data:
+    name: homeconnect-local-server-data
